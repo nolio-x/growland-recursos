@@ -1,0 +1,20 @@
+{
+  "musica1": {
+    "sounds": [{"name":"custom:musica1","stream":true}]
+  },
+  "suspense1": {
+    "sounds": ["custom:suspense1"]
+  },
+  "suspense2": {
+    "sounds": ["custom:suspense2"]
+  },
+  "suspense3": {
+    "sounds": ["custom:suspense3"]
+  },
+  "suspense4": {
+    "sounds": ["custom:suspense4"]
+  },
+  "grito1": {
+    "sounds": ["custom:grito1"]
+  }
+}

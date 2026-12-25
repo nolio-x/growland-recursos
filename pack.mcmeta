@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": "\u00A7l\u00A7dGrow\u00A7fland \u00A7r- \u00A7bRecursos \u00A7r- \u00A7aV12\n\u00A76Autores: \u00A79Danterado & isrodi",
+    "pack_format": 46,
+    "supported_formats": {
+      "min_inclusive": 46,
+      "max_inclusive": 97
+    },
+    "min_format": [46, 0],
+    "max_format": [97, 1]
+  }
+}

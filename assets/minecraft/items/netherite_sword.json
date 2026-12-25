@@ -1,0 +1,27 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/netherite_sword"
+    },
+    "cases": [
+      {
+        "when": "espadon",
+        "model": {
+          "type": "model",
+          "model": "custom:espadon"
+        }
+      },
+      {
+        "when": "master_espadon",
+        "model": {
+          "type": "model",
+          "model": "custom:master_espadon"
+        }
+      }
+    ]
+  }
+}
