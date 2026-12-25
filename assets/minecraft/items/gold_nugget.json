@@ -11,7 +11,7 @@
       {
         "when": "moneda_oro",
         "model": {
-          "type": "model",
+          "type": "minecraft:model",
           "model": "custom:moneda_oro"
         }
       }

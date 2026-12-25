@@ -11,14 +11,14 @@
       {
         "when": "espadon",
         "model": {
-          "type": "model",
+          "type": "minecraft:model",
           "model": "custom:espadon"
         }
       },
       {
         "when": "master_espadon",
         "model": {
-          "type": "model",
+          "type": "minecraft:model",
           "model": "custom:master_espadon"
         }
       }
