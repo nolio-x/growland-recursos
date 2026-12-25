@@ -1,0 +1,68 @@
+
+name: Publish Growland Resource Pack
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Prepare Resource Pack
+        run: |
+          mkdir -p dist
+
+          if [ ! -f pack.mcmeta ] || [ ! -d assets ]; then
+            echo "Error: pack.mcmeta o assets no encontrados en la raíz"
+            exit 1
+          fi
+
+          zip -r dist/growland-recursos.zip . \
+            -x ".git/*" \
+               ".github/*" \
+               "README.md" \
+               ".gitignore" \
+               "dist/*"
+
+      - name: Calculate SHA-1
+        id: hash
+        run: |
+          HASH=$(sha1sum dist/growland-recursos.zip | cut -d ' ' -f 1)
+          echo "sha1=$HASH" >> "$GITHUB_OUTPUT"
+          echo "SHA-1: $HASH"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.sha }}
+          name: Growland Resource Pack - ${{ github.sha }}
+          files: dist/growland-recursos.zip
+          make_latest: true
+          generate_release_notes: true
+
+      - name: Generate download information
+        run: |
+          TAG="build-${GITHUB_SHA}"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/growland-recursos.zip"
+
+          {
+            echo "## Growland Resource Pack"
+            echo ""
+            echo "**Commit:** ${GITHUB_SHA}"
+            echo ""
+            echo "**Download URL:**"
+            echo "\`$URL\`"
+            echo ""
+            echo "**SHA-1:**"
+            echo "\`${{ steps.hash.outputs.sha1 }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
