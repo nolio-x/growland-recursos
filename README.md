@@ -7,7 +7,6 @@ Aquí se alojan los archivos necesarios para la personalización y funcionamient
 ## 📦 Contenido
 
 - **Resource Pack:** texturas, modelos, sonidos y recursos personalizados.
-- **Data Packs:** funcionalidades y modificaciones de Minecraft.
 
 ## 🎮 Compatibilidad
 
